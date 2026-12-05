@@ -1,0 +1,73 @@
+name: Production Deployment
+
+# Expects these secrets to be configured in your GitHub repo:
+# - CLOUDFLARE_API_TOKEN
+# - CLOUDFLARE_ACCOUNT_ID
+# - GH_PAT (for private repos)
+
+on:
+  push:
+    branches:
+      - main
+    paths-ignore:
+      - 'README.md'
+  workflow_dispatch: # Allows running this workflow manually
+  # To rebuild every day (for example, to publish posts dated in the future once their date
+  # arrives), uncomment this. 15:00 UTC is morning in the Americas.
+  # schedule:
+  #   - cron: "0 15 * * *"
+
+# One production deploy at a time, and never cancel one partway through.
+concurrency:
+  group: production
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        # you can omit the next two lines for public repositories, which can be accessed without a personal access token
+        with:
+          token: ${{ secrets.GH_PAT }}
+
+      - name: Cache assets
+        uses: actions/cache@v3
+        with:
+          path: | # assets-cache is for the site's own build caches, such as rendered OG images
+            assets-cache
+            node_modules/.astro
+          key: assets-${{ github.run_id }} # Save each run's cache
+          restore-keys: | # Restore most recent cache
+            assets-
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Type check
+        run: npm run check
+
+      - name: Run unit tests
+        run: npm test
+
+      - name: Build site
+        env:
+          PUBLIC_COMMIT_HASH: ${{ github.sha }}
+        run: npm run build
+
+      - name: Deploy to Cloudflare
+        # --strict stops the deploy if it would delete or change resources configured in the
+        # Cloudflare dashboard that wrangler.jsonc doesn't know about.
+        run: npx wrangler deploy --strict
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
