@@ -1,5 +1,14 @@
 # AGENTS.md
 
+## Verifying Work
+
+Before finishing a change, run:
+
+1. `npm run check`: generates the Worker types (`npm run types`) and type checks the project with `astro check`.
+2. `npm run build`: then look at the built HTML in `dist/` for pages the change affects.
+
+Secrets the Worker reads are listed, with placeholder values, in `example.dev.vars`; add new ones there, since `npm run types` generates the `Env` type from it.
+
 ## Astroflare
 
 This site was made from the [Astroflare](https://github.com/tylermercer/astro-cloudflare-starter) template. `astroflare.json` records which of the template's upgrade recipes the site has.
