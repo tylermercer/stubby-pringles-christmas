@@ -7,6 +7,7 @@
     "0007-type-checking": "applied",
     "0008-environment-helpers": "applied",
     "0010-production-workflow": "applied",
+    "0011-pr-deploy-workflow": "applied",
     "0017-page-metadata": "applied-differently",
     "0018-theme-color-meta": "applied",
     "0020-robots-ai-crawlers": "applied-differently"
