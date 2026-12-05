@@ -34,10 +34,6 @@ Configure the following secrets in your repository (Settings > Secrets and Varia
 - `CLOUDFLARE_API_TOKEN` - A Cloudflare API token with **Account > Workers Scripts: Edit** permission
 - `GH_PAT` - A [GitHub Personal Access Token](https://github.com/settings/tokens?type=beta) with read-only access to your repo's contents (only necessary for private repos).
 
-And this variable (Settings > Secrets and Variables > Actions > Variables), which the PR preview comment uses:
-
-- `CLOUDFLARE_WORKERS_SUBDOMAIN` - Your account's workers.dev subdomain: the `<subdomain>` in the `https://<worker>.<subdomain>.workers.dev` URL that `wrangler deploy` prints.
-
 Push your repository to Github! You should see a pipeline run appear in the Actions tab of your repository. Once this completes successfully, your project is ready for development.
 
 ## Features
@@ -65,4 +61,4 @@ Aliases are configured for the following directories:
 
 `@layouts/Base.astro` invokes the utility function `logCommitHash` (from `@utils`) to log the current build's commit hash on page load. This hash is provided by the deployment pipeline.
 
-**To remove:** Delete `src/utils/logCommitHash.ts`, remove the script tag from `src/layouts/Base.astro`, and delete `PUBLIC_COMMIT_HASH: ${{ ... }}` from `.github/workflows/prod.yml` and `.github/workflows/main.yml`.
+**To remove:** Delete `src/utils/logCommitHash.ts`, remove the script tag from `src/layouts/Base.astro`, and delete `PUBLIC_COMMIT_HASH: ${{ ... }}` from `.github/workflows/prod.yml` and `.github/workflows/pr-deploy.yml`.
