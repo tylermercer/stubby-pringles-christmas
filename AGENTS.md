@@ -5,9 +5,14 @@
 Before finishing a change, run:
 
 1. `npm run check`: generates the Worker types (`npm run types`) and type checks the project with `astro check`.
-2. `npm run build`: then look at the built HTML in `dist/` for pages the change affects.
+2. `npm test`: the unit tests.
+3. `npm run build`: then look at the built HTML in `dist/` for pages the change affects.
 
 Secrets the Worker reads are listed, with placeholder values, in `example.dev.vars`; add new ones there, since `npm run types` generates the `Env` type from it.
+
+## Environments
+
+`src/utils/env.ts` says where the code is running: `appMode` is `local` (`astro dev`), `claude` (a build with `CLAUDE_ENV=true`), `pr` (a pull request's preview deploy, built with `IS_PR_DEPLOY=true`) or `production`, and `isLocalDev`, `isClaudeEnv`, `isPrDeploy` and `isProduction` are shorthands. Use them rather than reading env vars directly. In `astro.config.mjs`, use `src/utils/buildEnv.ts` instead: the `astro:env` modules that `env.ts` reads don't exist while the config loads. Environment variables are declared in `env.schema` in `astro.config.mjs`.
 
 ## Astroflare
 
