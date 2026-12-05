@@ -16,6 +16,6 @@
   },
   "devDependencies": {
     "sass-embedded": "^1.83.0",
-    "wrangler": "^3.92.0"
+    "wrangler": "^4.171.0"
   }
 }

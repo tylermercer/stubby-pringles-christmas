@@ -1,0 +1,27 @@
+---
+import Layout from "@layouts/Base.astro";
+---
+
+<Layout>
+	<main>
+		<header>
+			<hgroup class="u-guttered">
+				<h1>Page not found</h1>
+				<p class="subtitle">There's no page here.</p>
+			</hgroup>
+		</header>
+		<div class="u-guttered">
+			<p><a href="/">Read Stubby Pringle's Christmas</a></p>
+		</div>
+	</main>
+
+	<style lang="scss">
+		header {
+			background-color: var(--primary);
+			color: var(--text-on-primary);
+		}
+		.subtitle {
+			opacity: 0.7;
+		}
+	</style>
+</Layout>
