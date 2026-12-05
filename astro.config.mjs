@@ -17,4 +17,9 @@ export default defineConfig({
   },
   adapter: cloudflare(),
   integrations: [metaTags()],
+  // The site doesn't use Astro sessions. Without this, the Cloudflare adapter adds a SESSION KV
+  // binding, which Workers Previews (`wrangler preview`) can't deploy because previews don't
+  // inherit production bindings. Remove it if you start using sessions, and give previews their
+  // own KV namespace under `previews` in wrangler.jsonc.
+  session: false,
 });
