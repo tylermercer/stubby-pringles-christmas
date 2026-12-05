@@ -7,6 +7,7 @@
     "not_found_handling": "404-page"
   },
   "compatibility_date": "2024-12-04",
-  // Pull requests get their own preview URLs: see the deploy workflow.
+  // Pull requests are deployed as Workers Previews (`wrangler preview` in
+  // .github/workflows/pr-deploy.yml), each at its own preview URL.
   "preview_urls": true
 }
