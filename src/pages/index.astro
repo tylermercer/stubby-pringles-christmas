@@ -1,13 +1,21 @@
 ---
 import Layout from "@layouts/Base.astro";
+import parseCsv from "@utils/parseCsv";
+// The story, one paragraph per row, from the Paragraphs sheet of the translation's Google Sheet.
+import paragraphsCsv from "../content/paragraphs.csv?raw";
 
-const response = await fetch(
-	`${import.meta.env.GOOGLE_SHEET_APP_URL}?s=Paragraphs`,
-);
-const paragraphs = (await response.json()) as {
-	english: string;
-	spanish: string;
-}[];
+const [keys = [], ...rows] = parseCsv(paragraphsCsv);
+const englishColumn = keys.indexOf("english");
+const spanishColumn = keys.indexOf("spanish");
+if (englishColumn === -1 || spanishColumn === -1) {
+	throw new Error(
+		'paragraphs.csv: the header row needs "english" and "spanish" columns',
+	);
+}
+const paragraphs = rows.map((row) => ({
+	english: row[englishColumn] ?? "",
+	spanish: row[spanishColumn] ?? "",
+}));
 ---
 
 <Layout>
