@@ -3,7 +3,6 @@ name: Production Deployment
 # Expects these secrets to be configured in your GitHub repo:
 # - CLOUDFLARE_API_TOKEN
 # - CLOUDFLARE_ACCOUNT_ID
-# - GH_PAT (for private repos)
 
 on:
   push:
@@ -31,9 +30,6 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-        # you can omit the next two lines for public repositories, which can be accessed without a personal access token
-        with:
-          token: ${{ secrets.GH_PAT }}
 
       - name: Cache assets
         uses: actions/cache@v3
