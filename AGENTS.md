@@ -4,11 +4,11 @@
 
 Before finishing a change, run:
 
-1. `npm run check`: generates the Worker types (`npm run types`) and type checks the project with `astro check`.
-2. `npm test`: the unit tests.
-3. `npm run build`: then look at the built HTML in `dist/` for pages the change affects.
+1. `pnpm check`: generates the Worker types (`pnpm types`) and type checks the project with `astro check`.
+2. `pnpm test`: the unit tests.
+3. `pnpm build`: then look at the built HTML in `dist/` for pages the change affects.
 
-Secrets the Worker reads are listed, with placeholder values, in `example.dev.vars`; add new ones there, since `npm run types` generates the `Env` type from it.
+Secrets the Worker reads are listed, with placeholder values, in `example.dev.vars`; add new ones there, since `pnpm types` generates the `Env` type from it.
 
 ## Environments
 
@@ -16,7 +16,7 @@ Secrets the Worker reads are listed, with placeholder values, in `example.dev.va
 
 ## CI and Deploys
 
-`.github/workflows/prod.yml` deploys each push to `main` to production, after `npm run check` and `npm test` pass.
+`.github/workflows/prod.yml` deploys each push to `main` to production, after `pnpm check` and `pnpm test` pass.
 
 `.github/workflows/pr-deploy.yml` runs the same checks on each pull request, builds it with `IS_PR_DEPLOY=true`, deploys it as a Workers Preview named after the branch (`wrangler preview --name`), and comments the preview URL on the PR. Use `wrangler preview`, not `wrangler versions upload --preview-alias`, which a Worker-scoped API token can't run.
 

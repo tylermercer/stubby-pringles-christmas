@@ -39,10 +39,22 @@ jobs:
           restore-keys: | # Restore most recent cache
             assets-
 
+      - name: Cache pnpm store
+        uses: actions/cache@v3
+        with:
+          path: ~/.pnpm-store
+          key: ${{ runner.os }}-pnpm-${{ hashFiles('**/pnpm-lock.yaml') }}
+          restore-keys: |
+            ${{ runner.os }}-pnpm-
+
       - uses: actions/setup-node@v6
         with:
           node-version-file: '.nvmrc'
-          cache: 'npm'
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v2
+        with:
+          version: 10
 
       - name: Extract variables
         id: extract_vars
@@ -61,19 +73,19 @@ jobs:
           echo "datetime=$(date -u +'%Y-%m-%d %H:%M:%S UTC')" >> $GITHUB_OUTPUT
 
       - name: Install dependencies
-        run: npm ci
+        run: pnpm install --frozen-lockfile
 
       - name: Type check
-        run: npm run check
+        run: pnpm check
 
       - name: Run unit tests
-        run: npm test
+        run: pnpm test
 
       - name: Build site
         env:
           PUBLIC_COMMIT_HASH: ${{ github.event.pull_request.head.sha }}
           IS_PR_DEPLOY: 'true'
-        run: npm run build
+        run: pnpm build
 
       - name: Deploy preview to Cloudflare
         id: deploy
@@ -83,7 +95,7 @@ jobs:
         # rather than being pieced together from the account's subdomain.
         run: |
           set -o pipefail
-          npx wrangler preview --name "${PREVIEW_NAME}" --json
+          pnpm exec wrangler preview --name "${PREVIEW_NAME}" --json
           url=$(jq -r 'select(.type == "preview") | (.preview_urls, .deployment_urls) | if type == "array" then .[0] else . end | strings' "$WRANGLER_OUTPUT_FILE_PATH" | head -1)
           if [ -z "$url" ]; then
             echo "::error::wrangler preview did not report a Preview URL"
