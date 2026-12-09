@@ -7,6 +7,16 @@
     "not_found_handling": "404-page"
   },
   "compatibility_date": "2024-12-04",
+  // The site is served at its custom domain. Keep its workers.dev URL too, which setting `routes`
+  // would otherwise turn off, so the existing workers.dev links keep working.
+  "routes": [
+    {
+      "pattern": "stubbypringle.tylermercer.net",
+      "zone_name": "tylermercer.net",
+      "custom_domain": true
+    }
+  ],
+  "workers_dev": true,
   // Pull requests are deployed as Workers Previews (`wrangler preview` in
   // .github/workflows/pr-deploy.yml), each at its own preview URL.
   "preview_urls": true
