@@ -12,7 +12,7 @@ An opinionated starter for Astro on Cloudflare, based on the setup I use for [In
 Install dependencies:
 
 ```bash
-npm install
+pnpm install
 ```
 
 Update the project's `name` in `wrangler.jsonc`. Commit this change, but don't push yet:
@@ -24,8 +24,8 @@ Update the project's `name` in `wrangler.jsonc`. Commit this change, but don't p
 Build the site and deploy it to Cloudflare Workers, which creates the Worker:
 
 ```bash
-npm run build
-npx wrangler deploy
+pnpm build
+pnpm exec wrangler deploy
 ```
 
 Configure the following secrets in your repository (Settings > Secrets and Variables > Actions > New Repository Secret):
