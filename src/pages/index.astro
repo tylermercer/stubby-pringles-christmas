@@ -27,7 +27,7 @@ const paragraphs = rows.map((row) => ({
 				<h1>Stubby Pringle's Christmas</h1>
 				<div class="byline">
 					<p>
-						By Jack Schaefer. Translated into Spanish by <a
+						By Jack Schaefer. Translated into Spanish and Italian by <a
 							href="https://tylermercer.net">Tyler Mercer</a
 						>.<sup><a href="#disclaimer">1</a></sup>
 					</p>
@@ -50,7 +50,7 @@ const paragraphs = rows.map((row) => ({
 				<fieldset>
 					<legend class="u-sr-only">Show</legend>
 					<label>
-						<input type="radio" name="show" value="original" />
+						<input type="radio" name="show" value="english" />
 						English
 					</label>
 					<label>
@@ -61,7 +61,7 @@ const paragraphs = rows.map((row) => ({
 						<input
 							type="radio"
 							name="show"
-							value="original translation"
+							value="both"
 							checked
 						/>
 						Both
@@ -92,10 +92,11 @@ const paragraphs = rows.map((row) => ({
 			>.
 		</p>
 		<p id="disclaimer">
-			1: I took the liberty of translating this story into Spanish (with
-			the assistance of ChatGPT and Google Translate) for my personal use.
+			1: I took the liberty of translating this story into Spanish and
+			Italian (with the assistance of ChatGPT, Google Translate and
+			Claude) for my personal use.
 			If you work for Houghton Mifflin (the publisher of the story in
-			print back when it was available) or are one of Jack Shaefer's
+			print back when it was available) or are one of Jack Schaefer's
 			heirs, and you would like me to take this page down, please
 			<a href="https://tylermercer.net/contact">contact me</a>
 			and I'll be happy to oblige.
@@ -107,6 +108,30 @@ const paragraphs = rows.map((row) => ({
 			>.
 		</p>
 	</footer>
+
+	<script>
+		import { choiceSearch, readChoice, type ViewChoice } from "@utils/viewChoice";
+
+		// Links can ask for a translation and what to show (?t=it&show=translation), and choosing
+		// updates the address, so it can be shared.
+		const controls = document.querySelector(".controls");
+		const radio = (name: string, value: string) =>
+			controls?.querySelector<HTMLInputElement>(`input[name="${name}"][value="${value}"]`);
+		const checked = (name: string) =>
+			controls?.querySelector<HTMLInputElement>(`input[name="${name}"]:checked`)?.value ?? "";
+
+		const fromLink = readChoice(location.search);
+		const translation = radio("language", fromLink.translation);
+		const show = radio("show", fromLink.show);
+		if (translation) translation.checked = true;
+		if (show) show.checked = true;
+
+		controls?.addEventListener("change", () => {
+			const choice: ViewChoice = readChoice(`?t=${checked("language")}&show=${checked("show")}`);
+			const search = choiceSearch(location.search, choice);
+			history.replaceState(history.state, "", `${location.pathname}${search}${location.hash}`);
+		});
+	</script>
 
 	<style lang="scss">
 		header {
@@ -125,12 +150,12 @@ const paragraphs = rows.map((row) => ({
 			margin-top: 0;
 		}
 
-		// The English shows when "show" includes the original; a translation shows when "show"
-		// includes the translation and it's the language chosen.
-		main:has(input[name="show"][value~="original"]:checked) .translation:lang(en),
-		main:has(input[name="show"][value~="translation"]:checked):has(input[name="language"][value="es"]:checked)
+		// The English shows unless only the translation is asked for; a translation shows unless
+		// only the English is, and only when it's the one chosen.
+		main:has(input[name="show"]:is([value="english"], [value="both"]):checked) .translation:lang(en),
+		main:has(input[name="show"]:is([value="translation"], [value="both"]):checked):has(input[name="language"][value="es"]:checked)
 			.translation:lang(es),
-		main:has(input[name="show"][value~="translation"]:checked):has(input[name="language"][value="it"]:checked)
+		main:has(input[name="show"]:is([value="translation"], [value="both"]):checked):has(input[name="language"][value="it"]:checked)
 			.translation:lang(it) {
 			display: block;
 		}
