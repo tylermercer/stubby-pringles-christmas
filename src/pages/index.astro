@@ -35,33 +35,39 @@ const paragraphs = rows.map((row) => ({
 			</hgroup>
 		</header>
 		<div class="u-guttered">
-			<fieldset class="controls">
-				<label>
-					<input type="radio" name="translation" value="en" />
-					English
-				</label>
-				<label>
-					<input type="radio" name="translation" value="es" />
-					Spanish
-				</label>
-				<label>
-					<input type="radio" name="translation" value="it" />
-					Italian
-				</label>
-				<label>
-					<input
-						type="radio"
-						name="translation"
-						value="en es"
-						checked
-					/>
-					Both
-				</label>
-				<label>
-					<input type="radio" name="translation" value="en it" />
-					English and Italian
-				</label>
-			</fieldset>
+			<div class="controls">
+				<fieldset>
+					<legend class="u-sr-only">Translation</legend>
+					<label>
+						<input type="radio" name="language" value="es" checked />
+						Spanish
+					</label>
+					<label>
+						<input type="radio" name="language" value="it" />
+						Italian
+					</label>
+				</fieldset>
+				<fieldset>
+					<legend class="u-sr-only">Show</legend>
+					<label>
+						<input type="radio" name="show" value="original" />
+						English
+					</label>
+					<label>
+						<input type="radio" name="show" value="translation" />
+						Translation
+					</label>
+					<label>
+						<input
+							type="radio"
+							name="show"
+							value="original translation"
+							checked
+						/>
+						Both
+					</label>
+				</fieldset>
+			</div>
 			{
 				paragraphs.map((paragraph) => (
 					<div class="translations l-switcher">
@@ -119,18 +125,30 @@ const paragraphs = rows.map((row) => ({
 			margin-top: 0;
 		}
 
-		main:has(input[value~="en"]:checked) .translation:lang(en),
-		main:has(input[value~="es"]:checked) .translation:lang(es),
-		main:has(input[value~="it"]:checked) .translation:lang(it) {
+		// The English shows when "show" includes the original; a translation shows when "show"
+		// includes the translation and it's the language chosen.
+		main:has(input[name="show"][value~="original"]:checked) .translation:lang(en),
+		main:has(input[name="show"][value~="translation"]:checked):has(input[name="language"][value="es"]:checked)
+			.translation:lang(es),
+		main:has(input[name="show"][value~="translation"]:checked):has(input[name="language"][value="it"]:checked)
+			.translation:lang(it) {
 			display: block;
 		}
 
 		.controls {
 			display: flex;
+			flex-wrap: wrap;
 			justify-content: center;
-			gap: 1rem;
-			border: none;
+			gap: 1rem 2rem;
 			margin-bottom: var(--space-s);
+
+			fieldset {
+				display: flex;
+				gap: 1rem;
+				border: none;
+				margin: 0;
+				padding: 0;
+			}
 		}
 		footer {
 			font-size: var(--step--1);
