@@ -7,14 +7,16 @@ import paragraphsCsv from "../content/paragraphs.csv?raw";
 const [keys = [], ...rows] = parseCsv(paragraphsCsv);
 const englishColumn = keys.indexOf("english");
 const spanishColumn = keys.indexOf("spanish");
-if (englishColumn === -1 || spanishColumn === -1) {
+const italianColumn = keys.indexOf("italian");
+if (englishColumn === -1 || spanishColumn === -1 || italianColumn === -1) {
 	throw new Error(
-		'paragraphs.csv: the header row needs "english" and "spanish" columns',
+		'paragraphs.csv: the header row needs "english", "spanish" and "italian" columns',
 	);
 }
 const paragraphs = rows.map((row) => ({
 	english: row[englishColumn] ?? "",
 	spanish: row[spanishColumn] ?? "",
+	italian: row[italianColumn] ?? "",
 }));
 ---
 
@@ -43,6 +45,10 @@ const paragraphs = rows.map((row) => ({
 					Spanish
 				</label>
 				<label>
+					<input type="radio" name="translation" value="it" />
+					Italian
+				</label>
+				<label>
 					<input
 						type="radio"
 						name="translation"
@@ -50,6 +56,10 @@ const paragraphs = rows.map((row) => ({
 						checked
 					/>
 					Both
+				</label>
+				<label>
+					<input type="radio" name="translation" value="en it" />
+					English and Italian
 				</label>
 			</fieldset>
 			{
@@ -60,6 +70,9 @@ const paragraphs = rows.map((row) => ({
 						</p>
 						<p class="translation" lang="es">
 							{paragraph.spanish}
+						</p>
+						<p class="translation" lang="it">
+							{paragraph.italian}
 						</p>
 					</div>
 				))
@@ -107,7 +120,8 @@ const paragraphs = rows.map((row) => ({
 		}
 
 		main:has(input[value~="en"]:checked) .translation:lang(en),
-		main:has(input[value~="es"]:checked) .translation:lang(es) {
+		main:has(input[value~="es"]:checked) .translation:lang(es),
+		main:has(input[value~="it"]:checked) .translation:lang(it) {
 			display: block;
 		}
 
