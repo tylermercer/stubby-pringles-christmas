@@ -24,6 +24,16 @@ Secrets the Worker reads are listed, with placeholder values, in `example.dev.va
 
 - **Astro sessions are off** (`session: false` in `astro.config.mjs`), because the Cloudflare adapter's `SESSION` KV binding stops Workers Previews from deploying. To use sessions, turn them back on and give previews their own KV namespace under `previews` in `wrangler.jsonc`.
 
+## Fonts and Open Graph Image
+
+Text is set in Gelasio (drawn to Georgia's measurements) and headings in Figtree, both variable fonts from Fontsource, imported in `src/layouts/Base.astro` and named in `--body` and `--heading` in `src/styles/theme.scss`.
+
+The link preview image is rendered at build time, at `/og-images/home.png`, from `SITE_NAME` and `SITE_DESCRIPTION` in `src/site.ts`, which the head tags in `Base.astro` use too.
+
+- **Design:** `src/pages/og-images/_og-utils/OgImage.astro`: the title on the header's maroon, over the description, in the page's fonts. Satori renders it, and supports only some CSS (every element is a flexbox, no custom properties), so `_og-utils/renderer.ts` passes in the colors. It reads the fonts from Fontsource's static `.woff` files, since Satori can't read `.woff2`. Open `/og-images/home.png` in `astro dev` to see a change.
+- **Renderer and cache:** `src/lib/og-image/` and `src/lib/cache/` are copied from the template's `lib` (see `src/lib/README.md`). The image is cached in `assets-cache/og-images`, keyed on its text, the template's source and its colors, so changing any of them renders it again. CI keeps `assets-cache/` between runs.
+- **Node at build time:** rendering needs `sharp` and `fs`, so `astro.config.mjs` sets the Cloudflare adapter's `prerenderEnvironment: 'node'`, and `site`, which the image's URL starts with.
+
 ## Astroflare
 
 This site was made from the [Astroflare](https://github.com/tylermercer/astro-cloudflare-starter) template. `astroflare.json` records which of the template's upgrade recipes the site has.

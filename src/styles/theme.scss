@@ -46,8 +46,9 @@
     --space-xl-m: clamp(1.875rem, 3.7888rem + -2.069vw, 3.375rem);
 
     /* Fonts */
-    --body: Georgia, Cambria, 'Times New Roman', serif;
-    --heading: Arial, sans-serif;
+    /* Gelasio is drawn to Georgia's measurements, so Georgia stands in for it while it loads. */
+    --body: 'Gelasio Variable', Georgia, Cambria, 'Times New Roman', serif;
+    --heading: 'Figtree Variable', Arial, sans-serif;
 
     /* Colors */
     --primary: #6f0f26;
